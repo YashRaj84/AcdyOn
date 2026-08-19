@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEHAT — Personalized Nutrition Tracking</title>
+  <meta name="description" content="SEHAT builds a personalized calorie and macro plan from your body metrics. Track meals, monitor hydration, and watch your progress — backed by science, not guesswork.">
+
+  <!-- Fonts: Plus Jakarta Sans (headings) + Inter (body) — same as the real SEHAT app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols — same icon set as the real SEHAT app -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div class="splash-screen" id="splash-screen">
+    
+    <div class="splash-badges-center">
+      <div class="splash-badge splash-badge-1">
+        <div class="badge-circle">
+          <img src="images/gain_muscle.png" alt="Gain Muscle">
+        </div>
+        <div class="badge-tagline">Gain Muscle</div>
+      </div>
+      
+      <div class="splash-badge splash-badge-2">
+        <div class="badge-circle">
+          <img src="images/lose_weight.png" alt="Lose Weight">
+        </div>
+        <div class="badge-tagline">Lose Weight</div>
+      </div>
+
+      <div class="splash-badge splash-badge-3">
+        <div class="badge-circle">
+          <img src="images/stay_fit.png" alt="Stay fit">
+        </div>
+        <div class="badge-tagline">Stay fit</div>
+      </div>
+    </div>
+
+    <div class="text-wrapper" id="splash-text-container">
+      <span class="splash-with-text" id="splash-with-text">with</span><span class="splash-sehat-text" id="splash-sehat-text">SEHAT</span>
+    </div>
+
+  </div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand" id="nav-brand" aria-label="SEHAT Home">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+        <span class="nav-logo">SEHAT</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#showcase">Product</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+
+      <div class="nav-cta">
+        <a href="#get-started" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="#showcase">Product</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#get-started" class="btn btn-primary btn-large">Get Started</a>
+    </div>
+  </nav>
+
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+
+      <!-- Left: Copy -->
+      <div class="hero-content">
+        <span class="label hero-label">Personalized Nutrition Tracking</span>
+        <h1 class="display hero-title">Your nutrition, calculated&nbsp;for&nbsp;you.</h1>
+        <p class="body-lg hero-subtitle">
+          SEHAT builds a personalized calorie and macro plan from your body metrics.
+          Track meals, monitor hydration, and watch your progress — backed by science, not guesswork.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#get-started" class="btn btn-primary btn-large">
+            Start tracking — it's free
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <span class="hero-cta-note">No credit card required</span>
+        </div>
+      </div>
+
+      <!-- Right: Product Visual — faithful recreation of the SEHAT dashboard -->
+      <div class="hero-visual">
+        <div class="product-card">
+          <div class="product-card-header">
+            <h3>Daily Overview</h3>
+            <p>Stay on track. You're doing great today.</p>
+          </div>
+
+          <div class="calorie-ring-section">
+            <div class="calorie-ring-row">
+              <!-- SVG Calorie Ring — mirrors CalorieDonut.jsx from the real app -->
+              <!-- Goal: 2,200 kcal | Consumed: 960 kcal | Remaining: 1,240 kcal -->
+              <!-- consumed% = 960/2200 ≈ 43.6%, offset = 439.82 × (1 - 0.436) ≈ 248 -->
+              <div class="calorie-ring-wrapper">
+                <svg viewBox="0 0 160 160">
+                  <circle class="calorie-ring-track" cx="80" cy="80" r="70"></circle>
+                  <circle class="calorie-ring-progress" cx="80" cy="80" r="70"
+                    style="--target-offset: 248;"></circle>
+                </svg>
+                <div class="calorie-ring-center">
+                  <span class="calorie-ring-value">1,240</span>
+                  <span class="calorie-ring-label">Remaining</span>
+                </div>
+              </div>
+
+              <!-- Stats column -->
+              <div class="calorie-stats">
+                <div class="calorie-stat">
+                  <span class="calorie-stat-label">
+                    <span class="material-symbols-outlined">flag</span>
+                    Base Goal
+                  </span>
+                  <span class="calorie-stat-value">2,200</span>
+                </div>
+                <div class="calorie-stat">
+                  <span class="calorie-stat-label" style="color: var(--color-primary);">
+                    <span class="material-symbols-outlined">restaurant</span>
+                    Food
+                  </span>
+                  <span class="calorie-stat-value">960</span>
+                </div>
+                <div class="calorie-stat">
+                  <span class="calorie-stat-label" style="color: var(--color-secondary);">
+                    <span class="material-symbols-outlined">local_fire_department</span>
+                    Exercise
+                  </span>
+                  <span class="calorie-stat-value">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Macro mini-rings — mirrors the mini-donuts in CalorieDonut.jsx -->
+            <!-- Protein: 45/120 = 37.5%, Carbs: 110/250 = 44%, Fats: 30/65 = 46.2% -->
+            <!-- circumference = 2π×18 = 113.1 -->
+            <div class="macro-bars">
+              <div class="macro-item">
+                <div class="macro-mini-ring">
+                  <svg viewBox="0 0 44 44">
+                    <circle class="track" cx="22" cy="22" r="18"></circle>
+                    <circle class="fill" cx="22" cy="22" r="18"
+                      stroke="var(--color-protein)"
+                      style="--target-offset: 70.7;"></circle>
+                  </svg>
+                  <span class="pct">38%</span>
+                </div>
+                <span class="macro-name" style="color: var(--color-protein);">Protein</span>
+                <span class="macro-amount">45 / 120g</span>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-mini-ring">
+                  <svg viewBox="0 0 44 44">
+                    <circle class="track" cx="22" cy="22" r="18"></circle>
+                    <circle class="fill" cx="22" cy="22" r="18"
+                      stroke="var(--color-carbs)"
+                      style="--target-offset: 63.3;"></circle>
+                  </svg>
+                  <span class="pct">44%</span>
+                </div>
+                <span class="macro-name" style="color: var(--color-carbs);">Carbs</span>
+                <span class="macro-amount">110 / 250g</span>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-mini-ring">
+                  <svg viewBox="0 0 44 44">
+                    <circle class="track" cx="22" cy="22" r="18"></circle>
+                    <circle class="fill" cx="22" cy="22" r="18"
+                      stroke="var(--color-fats)"
+                      style="--target-offset: 60.8;"></circle>
+                  </svg>
+                  <span class="pct">46%</span>
+                </div>
+                <span class="macro-name" style="color: var(--color-fats);">Fats</span>
+                <span class="macro-amount">30 / 65g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== PRODUCT SHOWCASE ==================== -->
+  <section class="section showcase" id="showcase">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">The Product</span>
+        <h2 class="heading-1">Everything you need, in one&nbsp;dashboard</h2>
+        <p class="body-lg">
+          Your calorie budget, macronutrient breakdown, meals, and hydration — all in a single view built around your personal goals.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <!-- Meal Timeline Card -->
+        <div class="meal-card reveal reveal-delay-1">
+          <h3 class="meal-card-title">Today's Meals</h3>
+
+          <div class="meal-entry">
+            <div class="meal-entry-left">
+              <div class="meal-icon breakfast">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bakery_dining</span>
+              </div>
+              <div>
+                <div class="meal-name">Breakfast</div>
+                <div class="meal-desc">Oatmeal with Berries</div>
+              </div>
+            </div>
+            <span class="meal-kcal">320 kcal</span>
+          </div>
+
+          <div class="meal-entry">
+            <div class="meal-entry-left">
+              <div class="meal-icon lunch">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lunch_dining</span>
+              </div>
+              <div>
+                <div class="meal-name">Lunch</div>
+                <div class="meal-desc">Grilled Chicken Salad</div>
+              </div>
+            </div>
+            <span class="meal-kcal">640 kcal</span>
+          </div>
+
+          <div class="meal-entry meal-entry-empty">
+            <div class="meal-entry-left">
+              <div class="meal-icon dinner">
+                <span class="material-symbols-outlined">restaurant</span>
+              </div>
+              <div>
+                <div class="meal-name" style="color: var(--color-on-surface-muted);">Dinner</div>
+                <div class="meal-desc">Tap to log dinner</div>
+              </div>
+            </div>
+            <span class="meal-kcal">
+              <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hydration + Activity Card -->
+        <div class="meal-card reveal reveal-delay-2">
+          <h3 class="meal-card-title">Hydration</h3>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+            <span class="body-sm">Daily water intake</span>
+            <span class="pill active" style="font-size: 0.6875rem;">4 / 8 Cups</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 4px;">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; color: var(--color-secondary); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; color: var(--color-secondary); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; color: var(--color-secondary); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; color: var(--color-secondary); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="color: var(--color-surface-dim); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="color: var(--color-surface-dim); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="color: var(--color-surface-dim); font-size: 28px;">water_drop</span>
+            <span class="material-symbols-outlined" style="color: var(--color-surface-dim); font-size: 28px;">water_drop</span>
+          </div>
+
+          <div style="margin-top: var(--space-2xl);">
+            <h3 class="meal-card-title">Activity Trend</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+              <span class="body-sm">Last 7 days</span>
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 6px; height: 56px;">
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 33%;"></div>
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 50%;"></div>
+              <div style="flex:1; background: var(--color-secondary); border-radius: 3px 3px 0 0; height: 100%;"></div>
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 25%;"></div>
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 66%;"></div>
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 33%;"></div>
+              <div style="flex:1; background: var(--color-surface-dim); border-radius: 3px 3px 0 0; height: 16%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== PERSONALIZATION ==================== -->
+  <section class="section personalization" id="personalization">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Personalization</span>
+        <h2 class="heading-1">Built around you</h2>
+        <p class="body-lg">
+          SEHAT uses your age, height, weight, activity level, and goal to calculate your daily calorie and macro targets using established metabolic formulas.
+        </p>
+      </div>
+
+      <div class="persona-flow reveal">
+        <!-- Input chips: what you tell SEHAT -->
+        <div class="persona-inputs">
+          <div class="persona-chip">
+            <div class="persona-chip-icon">
+              <span class="material-symbols-outlined">straighten</span>
+            </div>
+            <div class="persona-chip-text">
+              <span class="label">Height</span>
+              <span class="persona-chip-value">175 cm</span>
+            </div>
+          </div>
+
+          <div class="persona-chip">
+            <div class="persona-chip-icon">
+              <span class="material-symbols-outlined">monitor_weight</span>
+            </div>
+            <div class="persona-chip-text">
+              <span class="label">Weight</span>
+              <span class="persona-chip-value">70 kg</span>
+            </div>
+          </div>
+
+          <div class="persona-chip">
+            <div class="persona-chip-icon">
+              <span class="material-symbols-outlined">local_fire_department</span>
+            </div>
+            <div class="persona-chip-text">
+              <span class="label">Goal</span>
+              <span class="persona-chip-value">Fat Loss</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="persona-arrow">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+
+        <!-- Output: what SEHAT calculates for you -->
+        <div class="persona-result">
+          <span class="label">Your Personalized Daily Target</span>
+          <div class="persona-result-value">
+            1,850<span class="persona-result-unit">kcal / day</span>
+          </div>
+          <p class="persona-result-desc">Calculated from BMR × activity level, adjusted for fat loss</p>
+
+          <div class="persona-macros">
+            <div class="persona-macro">
+              <div class="persona-macro-val">116g</div>
+              <div class="persona-macro-label">Protein</div>
+            </div>
+            <div class="persona-macro">
+              <div class="persona-macro-val">231g</div>
+              <div class="persona-macro-label">Carbs</div>
+            </div>
+            <div class="persona-macro">
+              <div class="persona-macro-val">51g</div>
+              <div class="persona-macro-label">Fats</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== NUTRITION / FOOD ==================== -->
+  <section class="section nutrition" id="nutrition">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Food Tracking & Recipes</span>
+        <h2 class="heading-1">Log or create any food</h2>
+        <p class="body-lg">
+          Search a massive database of ingredients, or use the Recipe Builder to save your own custom meals with exact macros.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <!-- Food search card — recreation of AddMeal.jsx -->
+        <div class="nutrition-card reveal">
+          <h3 class="heading-3" style="margin-bottom: var(--space-md);">Search Database</h3>
+          <div class="search-bar">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search food..." readonly aria-label="Search food">
+          </div>
+
+          <div class="category-pills">
+            <span class="pill">🕐 Recent</span>
+            <span class="pill active">All</span>
+            <span class="pill">🌾 Grains</span>
+            <span class="pill">🥛 Dairy</span>
+            <span class="pill">🥜 Legumes</span>
+            <span class="pill">🥦 Vegetables</span>
+            <span class="pill">🍎 Fruits</span>
+          </div>
+
+          <div class="food-results">
+            <div class="food-item selected">
+              <div>
+                <div class="food-name">Oats (Rolled)</div>
+                <div class="food-meta">389 kcal · 17p 66c 7f</div>
+              </div>
+              <span class="food-check">✓</span>
+            </div>
+
+            <div class="food-item">
+              <div>
+                <div class="food-name">Brown Rice</div>
+                <div class="food-meta">370 kcal · 8p 77c 3f</div>
+              </div>
+            </div>
+
+            <div class="food-item">
+              <div>
+                <div class="food-name">Whole Wheat Roti</div>
+                <div class="food-meta">297 kcal · 10p 55c 4f</div>
+              </div>
+            </div>
+
+            <div class="food-item">
+              <div>
+                <div class="food-name">Quinoa</div>
+                <div class="food-meta">368 kcal · 14p 64c 6f</div>
+              </div>
+            </div>
+
+            <div class="food-item">
+              <div>
+                <div class="food-name">Moong Dal</div>
+                <div class="food-meta">347 kcal · 24p 59c 1f</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recipe Builder card -->
+        <div class="nutrition-card reveal reveal-delay-1">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+            <h3 class="heading-3">Recipe Builder</h3>
+            <span class="pill active" style="font-size: 0.75rem; cursor: pointer; padding: 4px 12px;">Save Recipe</span>
+          </div>
+          
+          <div class="search-bar" style="background: transparent; border: 1.5px dashed var(--color-border); margin-bottom: var(--space-lg);">
+            <span class="material-symbols-outlined" style="color: var(--color-primary);">edit</span>
+            <input type="text" value="Protein Oats Bowl" readonly style="color: var(--color-on-surface); font-weight: 600;">
+          </div>
+          
+          <div class="label" style="margin-bottom: var(--space-sm);">Ingredients (3)</div>
+          <div class="food-results">
+            <div class="food-item">
+              <div>
+                <div class="food-name">Oats (Rolled)</div>
+                <div class="food-meta">50g · 194 kcal</div>
+              </div>
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-on-surface-muted);">close</span>
+            </div>
+            <div class="food-item">
+              <div>
+                <div class="food-name">Whey Protein Isolate</div>
+                <div class="food-meta">1 scoop · 110 kcal</div>
+              </div>
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-on-surface-muted);">close</span>
+            </div>
+            <div class="food-item">
+              <div>
+                <div class="food-name">Almond Milk</div>
+                <div class="food-meta">200ml · 30 kcal</div>
+              </div>
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-on-surface-muted);">close</span>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-border-light); display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+              <div class="label">Total Nutrition</div>
+              <div class="food-name" style="font-size: 1.25rem; color: var(--color-primary);">334 kcal</div>
+            </div>
+            <div class="food-meta" style="font-weight: 600;">34p 39c 5f</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">How It Works</span>
+        <h2 class="heading-1">Three steps to clarity</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <h3 class="heading-3">Tell us about you</h3>
+          <p class="body">
+            Enter your age, height, weight, activity level, dietary preference, and goal. SEHAT calculates your personalized daily targets.
+          </p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <h3 class="heading-3">Track your meals</h3>
+          <p class="body">
+            Search foods, log meals with precise portions, track water intake, and create custom recipes — all in a few taps.
+          </p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <h3 class="heading-3">Watch your progress</h3>
+          <p class="body">
+            See 7-day and 30-day trends for calories, protein, carbs, and fats. Stay consistent and understand your patterns.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="final-cta" id="get-started">
+    <div class="container">
+      <h2 class="heading-1 reveal">Ready to understand your&nbsp;nutrition?</h2>
+      <p class="body-lg reveal reveal-delay-1">
+        Start with your body metrics. SEHAT handles the&nbsp;rest.
+      </p>
+      <a href="#" class="btn btn-primary btn-large reveal reveal-delay-2">
+        Get started for free
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+        SEHAT
+      </div>
+      <p class="footer-tagline">Vitality through Clarity</p>
+    </div>
+  </footer>
+
+
+  <!-- Easter egg toast -->
+  <div class="easter-egg-toast" id="easter-egg-toast">
+    Built with clarity ☕
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
