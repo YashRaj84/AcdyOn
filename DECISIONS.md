@@ -1,31 +1,24 @@
 # SEHAT Premium Homepage — Decisions
 
-## 1. Technical Strategy (Alternative to "Ingestion Strategy")
-*Note: Since I completed Part 2 (Frontend), I am answering this in the context of my technical stack strategy.*
+## 1. Technical Strategy 
+*(Note: As I completed Part 2 - Premium Home Page, I am addressing my front-end stack strategy.)*
 
-I chose **vanilla HTML/CSS/JS** instead of a heavy framework like React or Next.js (which the actual SEHAT product uses). The obvious alternative was to scaffold a React app with Tailwind. I rejected that because a marketing homepage has fundamentally different requirements than a stateful web application. 
-
-A single landing page doesn't need client-side routing, complex state management, or a build step. Using raw web standards shipped the fastest, resulted in zero dependencies, requires no build pipeline, and deploys instantly anywhere. It also ensures the codebase remains completely readable.
+I chose **Vanilla HTML/CSS/JS** as the core architecture. The obvious alternative was scaffolding a React or Next.js application. I rejected the framework approach because a marketing landing page fundamentally prioritizes instant initial load times—the "3-second wow factor"—over complex client-side state management. By shipping raw DOM elements and native CSS animations, I kept the bundle size virtually at zero, avoided javascript parsing overhead, and eliminated unnecessary abstractions that could hinder the immediate visual impact.
 
 ## 2. Trade-offs Under the Time Limit
-The biggest trade-off was **simulating the product state rather than connecting to a live backend API**. Under the time limit, I hardcoded realistic, representative data (e.g., the 1,240 kcal remaining, the 5 recent food items) directly into the HTML to demonstrate the layout and micro-interactions.
+The most significant trade-off was **hardcoding the dashboard UI state and orchestrating complex animations manually**. 
 
-With a real week, I would:
-- Set up a lightweight CMS (like Sanity or Contentful) to drive the hero copy and features, allowing marketing to update the page without a code deployment.
-- Refine the micro-interactions further using a dedicated animation library like GSAP for more complex, sequenced scroll reveals.
-- Build out multiple theme configurations, strictly tested for accessibility (WCAG AA).
+To ship within the strict time constraints, I utilized raw CSS `@keyframes` and nested vanilla JavaScript `setTimeout` functions to choreograph the sequential splash screen. Additionally, I used static representations to mock the dashboard data. 
+
+**Given a real week, I would:**
+- Integrate a dedicated professional animation library like GSAP to orchestrate the sequential loader timeline more cleanly and robustly.
+- Connect the mock dashboard directly to the actual SEHAT backend API to pull live, dynamic macro calculations rather than relying on static placeholders.
 
 ## 3. Use of AI Tools
-I used an AI assistant (Google Antigravity/Gemini) as a pair-programming partner to help me build this quickly. 
+I utilized an AI assistant as a pair-programming partner to rapidly generate boilerplate CSS design tokens and to draft the initial `@keyframes` for the sequential splash screen animation.
 
-**Where I used AI:**
-- I pointed the AI to my existing SEHAT repository (`D:\SEHAT`) and had it analyze the codebase to extract the *real* product features, colors, and layout structure so the homepage would perfectly match my actual app.
-- I used it to rapidly generate the boilerplate CSS design tokens and the base semantic HTML structure based on my prompt.
-- I used it to draft the IntersectionObserver JavaScript for the scroll animations.
+Crucially, I manually verified, debugged, and altered the following:
 
-**What I personally verified and directed:**
-- I wrote the comprehensive prompt establishing the strict constraints (no fake data, no stock photos, exact typographic requirements).
-- I verified the CSS custom properties matched the Material Design 3 tokens from my original project.
-- I reviewed the SVG math in `index.html` to ensure the calorie ring animation accurately reflected the correct percentages (e.g., 960/2200 kcal).
-- I verified the responsive breakpoints in Chrome DevTools to ensure no horizontal scrolling occurred at 390px.
-- I enforced the decision to use vanilla HTML/CSS/JS instead of the AI's standard tendency to default to React.
+- **Layout Shift Debugging:** The AI initially used absolute positioning offset percentages for a text reveal sequence, which caused an unacceptable 1px sub-pixel layout shift on 390px mobile screens upon opacity changes. I manually intervened, stripping out the positioning offsets and enforcing a rigid 3-column CSS Grid to mathematically lock the focal text to the dead center.
+- **UX Timing Choreography:** I completely overrode the AI's initial animation timeline. I manually injected a global 400ms "settling delay" upon page load to ensure the user's eye was prepared for the sequential logo cascade.
+- **Typographic Hierarchy:** I manually audited and adjusted the font weights and sizing scales on the mobile breakpoint to strictly prevent secondary text ('with') from visually competing with the primary brand text ('SEHAT').
